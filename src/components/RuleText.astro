@@ -1,0 +1,11 @@
+---
+import { ruleParts } from '../lib/rule';
+
+interface Props {
+  text: string;
+}
+
+const parts = ruleParts(Astro.props.text);
+---
+
+{parts.map((part) => (part.blood ? <em class="blood" lang="af">{part.text}</em> : part.text))}

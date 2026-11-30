@@ -1,0 +1,48 @@
+---
+import { steam } from '../config';
+import { poster } from '../data/media';
+
+interface Props {
+  play: string;
+  label: string;
+  posterAlt: string;
+  watchOnSteam: string;
+  newTab: string;
+}
+
+const { play, label, posterAlt, watchOnSteam, newTab } = Astro.props;
+---
+
+<div class="trailer" data-trailer data-src={steam.trailerHls}>
+  <img
+    class="trailer-poster"
+    src={poster.src}
+    alt={posterAlt}
+    width={poster.width}
+    height={poster.height}
+    fetchpriority="high"
+    decoding="async"
+  />
+  <video
+    controls={false}
+    playsinline
+    preload="none"
+    width="1920"
+    height="1080"
+    poster={poster.src}
+    aria-label={label}
+  ></video>
+  <div class="trailer-play-wrap">
+    <button class="btn btn-large" type="button" data-play>{play}</button>
+  </div>
+  <p class="trailer-fallback" hidden>
+    <a href={steam.storeUrl} target="_blank" rel="noopener noreferrer">
+      {watchOnSteam}<span class="vh"> ({newTab})</span>
+    </a>
+  </p>
+  <noscript>
+    <p class="trailer-fallback is-static">
+      <a href={steam.storeUrl}>{watchOnSteam}</a>
+    </p>
+  </noscript>
+</div>

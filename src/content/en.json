@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "title": "Moenie Kyk Nie — a Karoo horror game",
+    "description": "Inherit your late oupa's farm in the South African Karoo and clean it out to sell. Rebuild childhood memories you lost through old portraits, Afrikaans tapes and flashbacks that turn the house new again. Follow his handwritten rules. Above all: moenie kyk nie. Don't look.",
+    "ogAlt": "The Karoo farmhouse and windmill at sunset, from Moenie Kyk Nie"
+  },
+  "a11y": {
+    "newTab": "opens in a new tab",
+    "mainNav": "Pages",
+    "languageNav": "Language"
+  },
+  "nav": {
+    "homeLabel": "Moenie Kyk Nie, home",
+    "story": "Story",
+    "gallery": "Gallery",
+    "press": "Press",
+    "wishlist": "Wishlist",
+    "language": "Afrikaans",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "eyebrow": "Coming 2027 · PC on Steam",
+    "title": "Moenie Kyk Nie",
+    "taglineLead": "Moenie kyk nie.",
+    "taglineRest": "Don't look.",
+    "wishlist": "Wishlist on Steam",
+    "play": "Play trailer",
+    "trailerLabel": "Moenie Kyk Nie trailer",
+    "posterAlt": "Trailer still: the Karoo at sunset, a windmill and the farmhouse. The title card reads Die Karoo.",
+    "watchOnSteam": "Watch the trailer on Steam",
+    "note": "Rule one is on the fridge."
+  },
+  "hook": {
+    "heading": "You haven't been back since you were a child.",
+    "lead": "Oupa is gone, and his farm in the Great Karoo is yours now. A whitewashed house at the end of a dirt road. A broken windmill. A small church far away on the horizon. You've come to pack up his life, sweep the house clean, and sell it.",
+    "rule": "You remember less than you should. The faces in the portraits feel familiar, then not at all. There are tapes in Oupa's voice, and some of them have your voice on them too, from conversations you can't remember having. Taped to the fridge is a list of rules in his handwriting. The first one says: moenie kyk nie.",
+    "quiet": "The house is quiet.",
+    "listening": "The house was listening.",
+    "close": "The more you put the house in order, the more it changes when you aren't looking.",
+    "note": "He wrote it twice."
+  },
+  "steam": {
+    "heading": "On Steam",
+    "iframeTitle": "Moenie Kyk Nie on Steam",
+    "note": "Coming soon. 2027."
+  },
+  "gallery": {
+    "heading": "The farm",
+    "intro": "The house, the veld, and the things that do not stay where you left them.",
+    "fromSteam": "Screenshots from the Steam page.",
+    "open": "Enlarge screenshot",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "note": "They move when you turn around.",
+    "shots": [
+      {
+        "id": "01",
+        "alt": "A dim parlour with a family portrait above the fireplace and a gramophone in the corner.",
+        "caption": "The parlour. The portrait hangs above the fire, and the gramophone waits in the corner."
+      },
+      {
+        "id": "02",
+        "alt": "Wooden chairs lined up in rows inside a dark farmhouse room.",
+        "caption": "Chairs set out in rows, as if someone is expected."
+      },
+      {
+        "id": "03",
+        "alt": "A lit fireplace under a portrait of an older couple and a child. The room looks newly kept.",
+        "caption": "The fire is lit. The house looks new again. A memory, or something wearing one."
+      },
+      {
+        "id": "04",
+        "alt": "A stone farmhouse, a windmill and flat-topped mountains under a yellow Karoo sunset.",
+        "caption": "The farmhouse, the windmill and the escarpment at sunset."
+      },
+      {
+        "id": "05",
+        "alt": "Inside a stone church, a book left open on a wooden lectern.",
+        "caption": "Inside the stone church, a book left on the lectern."
+      },
+      {
+        "id": "06",
+        "alt": "The family portrait hanging upside down above a bright fireplace.",
+        "caption": "The portrait does not stay the way you left it."
+      },
+      {
+        "id": "07",
+        "alt": "A cream wireless radio with a hat on top, a smoking ashtray and a stack of newspapers.",
+        "caption": "Oupa's wireless, his hat, and a cigarette still burning."
+      },
+      {
+        "id": "08",
+        "alt": "An aerial view of the farmhouse, windmill and a red barn in red Karoo veld.",
+        "caption": "The house, the windmill and a red barn in the veld."
+      },
+      {
+        "id": "09",
+        "alt": "A tidy sitting room with bookshelves, a green sofa and lamplight.",
+        "caption": "A room put back together. Books, a green sofa, lamplight. A flashback, or close enough."
+      },
+      {
+        "id": "10",
+        "alt": "A windmill silhouetted against a star-filled Karoo night sky.",
+        "caption": "A cold, starry night over the Karoo."
+      },
+      {
+        "id": "11",
+        "alt": "A reel-to-reel tape recorder on a side table in a dark room.",
+        "caption": "The reel-to-reel. Some of the tapes have your voice on them."
+      },
+      {
+        "id": "12",
+        "alt": "Gravestones seen through a stone arch, with the Karoo behind them at sunset.",
+        "caption": "The graveyard beside the church where you were baptised."
+      }
+    ]
+  },
+  "demo": {
+    "text": "Free demo in Steam Next Fest, February"
+  },
+  "signup": {
+    "heading": "Get Oupa's Notebook, wallpapers and the soundtrack free",
+    "body": "A short letter from the farm, a few wallpapers, and the soundtrack. Leave your email and it will be sent when they are ready.",
+    "emailLabel": "Email",
+    "placeholder": "you@example.com",
+    "button": "Send it when it's ready",
+    "closed": "Sign-ups aren't open yet.",
+    "misconfigured": "TODO: set signupEndpoint in src/config.ts to a Cloudflare D1 + Resend route before turning email sign-up on.",
+    "note": "No spam. Just the notebook, when it's ready."
+  },
+  "eyes": {
+    "caption": "Don't look too long.",
+    "alt": "A darkened photograph of the parlour. It looks empty."
+  },
+  "footer": {
+    "credit": "A Karoo horror game by Dr Jay Schoeman",
+    "steam": "Steam",
+    "press": "Press kit",
+    "soon": "soon",
+    "rights": "© Wentzel Johannes Schoeman. Published by LuminaryFS."
+  },
+  "notFound": {
+    "title": "This page isn't on the farm.",
+    "body": "The road stops here.",
+    "home": "Back home",
+    "press": "Press kit"
+  },
+  "press": {
+    "metaTitle": "Press kit — Moenie Kyk Nie",
+    "metaDescription": "Fact sheet, screenshots, trailer and contact for Moenie Kyk Nie, a Karoo horror game coming to Steam in 2027.",
+    "eyebrow": "Press kit",
+    "title": "Moenie Kyk Nie",
+    "lede": "Short facts, the official description, the trailer, and images you can download. The game is coming to Steam in 2027.",
+    "factHeading": "Fact sheet",
+    "facts": [
+      { "label": "Developer", "value": "Wentzel Johannes Schoeman (Dr Jay Schoeman)" },
+      { "label": "Publisher", "value": "LuminaryFS" },
+      { "label": "Release", "value": "2027 (Coming Soon)" },
+      { "label": "Platform", "value": "PC on Steam (Windows and macOS)" },
+      { "label": "Languages", "value": "English and Afrikaans, full audio" },
+      { "label": "Players", "value": "Single-player" },
+      { "label": "Genre", "value": "Psychological horror" }
+    ],
+    "shortHeading": "Short description",
+    "short": "Inherit your late oupa's farm in the South African Karoo and clean it out to sell. Rebuild childhood memories you lost through old portraits, Afrikaans tapes and flashbacks that turn the house new again. Follow his handwritten rules. Above all: moenie kyk nie. Don't look.",
+    "longHeading": "Long description",
+    "long": [
+      "You haven't been back since you were a child.",
+      "Oupa is gone, and his farm in the Great Karoo is yours now: a whitewashed house at the end of a dirt road, a broken windmill and a small church far away on the horizon. You've come to pack up his life, sweep the house clean and sell it.",
+      "You remember less than you should. The faces in the portraits feel familiar, then not at all. There are tapes in Oupa's voice, and some of them have your voice on them too, from conversations you can't remember having. Taped to the fridge is a list of rules in his handwriting. The first one says: moenie kyk nie.",
+      "The house is listening. The more you put it in order, the more it changes when you aren't looking.",
+      "Moenie Kyk Nie is a short, realistic third-person psychological horror game about memory, inheritance and the things we choose not to see."
+    ],
+    "featuresHeading": "Features",
+    "features": [
+      {
+        "title": "Rebuild memories you lost.",
+        "body": "Gather family portraits, play Oupa's old cassette tapes and step into flashbacks where the derelict house turns warm and new again, just as you remember it. Or as you think you remember it."
+      },
+      {
+        "title": "Don't look.",
+        "body": "Furniture, portraits and objects move when they're out of sight. Every time you turn your back, the house gets a little closer. Oupa's rules tell you where not to look. Whether you obey them is up to you."
+      },
+      {
+        "title": "A real Karoo farm.",
+        "body": "Explore a farmhouse, its dam, the veld and the church where you were baptised, with the graveyard beside it. Weather and light shift across your stay, from golden hour to a cold, starry night."
+      },
+      {
+        "title": "Fully bilingual.",
+        "body": "Play in English or Afrikaans. Many of the tapes are recorded in Afrikaans, with subtitles, the way this family really spoke."
+      },
+      {
+        "title": "Four endings.",
+        "body": "What you keep, what you remember and which rules you break decide how your stay at the farm ends."
+      },
+      {
+        "title": "Handcrafted.",
+        "body": "Every room is built by hand, and every word of the story is written by a person. It is slow, quiet psychological horror, with a single jump scare that you earn."
+      }
+    ],
+    "requirementsHeading": "PC requirements",
+    "minimumLabel": "Minimum",
+    "recommendedLabel": "Recommended",
+    "minimum": "Windows 10 64-bit or macOS 12. Intel Core i5-8400 / AMD Ryzen 5 2600, or Apple M1. 8 GB RAM. NVIDIA GeForce GTX 1050 Ti / AMD Radeon RX 560, or a Metal GPU. DirectX 11. 8 GB storage.",
+    "recommended": "Windows 10 or 11, or macOS 12 or later. Intel Core i5-10400 / AMD Ryzen 5 3600, or Apple M1. 8 GB RAM. NVIDIA GeForce GTX 1650 / AMD Radeon RX 5500 XT. DirectX 11. 8 GB storage.",
+    "trailerHeading": "Trailer",
+    "downloadsHeading": "Downloads",
+    "downloadsNote": "Official Steam header and screenshots. Please use them when you write about the game.",
+    "headerLabel": "Steam header / logo (JPG)",
+    "markLabel": "Windmill mark (SVG)",
+    "zipLabel": "Download all images (.zip)",
+    "contactHeading": "Contact",
+    "contact": "TODO: replace this with a press email before you send the kit out. Nothing sends mail yet."
+  }
+}

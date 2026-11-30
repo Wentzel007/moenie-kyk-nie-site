@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Moenie Kyk Nie">
+  <rect width="256" height="256" fill="#1C140E"/>
+  <g fill="none" stroke="#E8DCC4" stroke-width="6" stroke-linecap="round">
+    <path d="M128 118V214"/>
+    <path d="M104 214h48"/>
+    <circle cx="128" cy="96" r="46"/>
+    <path d="M128 54v84M86 96h84M98 66l60 60M158 66l-60 60"/>
+  </g>
+</svg>
