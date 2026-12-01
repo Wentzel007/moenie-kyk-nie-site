@@ -1,0 +1,159 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import eliteUrl from '@fontsource/special-elite/files/special-elite-latin-400-normal.woff2';
+import { getCopy } from '../lib/content';
+import { routes, socials, steam, type Lang, type PageId } from '../config';
+import { ogImage } from '../data/media';
+import Wishlist from '../components/Wishlist.astro';
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+  preloadPoster?: boolean;
+}
+
+const { lang, page, preloadPoster = false } = Astro.props;
+const copy = getCopy(lang);
+const otherLang: Lang = lang === 'en' ? 'af' : 'en';
+const pageKey = page === 'press' ? 'press' : 'home';
+const canonical = new URL(routes[lang][pageKey], Astro.site);
+const enUrl = new URL(routes.en[pageKey], Astro.site);
+const afUrl = new URL(routes.af[pageKey], Astro.site);
+const title =
+  page === 'press' ? copy.press.metaTitle : page === 'missing' ? copy.notFound.title : copy.meta.title;
+const description = page === 'press' ? copy.press.metaDescription : copy.meta.description;
+const image = new URL(ogImage, Astro.site);
+const homePath = routes[lang].home;
+const pressPath = routes[lang].press;
+const otherHref = routes[otherLang][pageKey];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: 'Moenie Kyk Nie',
+  url: new URL(routes.en.home, Astro.site).href,
+  image: image.href,
+  description: copy.meta.description,
+  genre: ['Psychological horror', 'Adventure', 'Indie'],
+  gamePlatform: ['Windows', 'macOS'],
+  operatingSystem: 'Windows 10, macOS 12',
+  applicationCategory: 'Game',
+  inLanguage: ['en', 'af'],
+  datePublished: '2027',
+  author: {
+    '@type': 'Person',
+    name: 'Wentzel Johannes Schoeman',
+    alternateName: 'Dr Jay Schoeman',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'LuminaryFS',
+  },
+  sameAs: [steam.storeUrl],
+  offers: {
+    '@type': 'Offer',
+    availability: 'https://schema.org/PreOrder',
+    url: steam.storeUrl,
+  },
+  trailer: {
+    '@type': 'VideoObject',
+    name: steam.trailerName,
+    thumbnailUrl: new URL('/media/trailer-poster.jpg', Astro.site).href,
+    contentUrl: steam.trailerHls,
+    embedUrl: steam.storeUrl,
+  },
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Wentzel Johannes Schoeman" />
+    <meta name="theme-color" content="#C4A36A" />
+    {page === 'missing' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
+    {page !== 'missing' && (
+      <>
+        <link rel="alternate" hreflang="en" href={enUrl.href} />
+        <link rel="alternate" hreflang="af" href={afUrl.href} />
+        <link rel="alternate" hreflang="x-default" href={enUrl.href} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Moenie Kyk Nie" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {page !== 'missing' && <meta property="og:url" content={canonical.href} />}
+    <meta property="og:image" content={image.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={copy.meta.ogAlt} />
+    <meta property="og:locale" content={lang === 'af' ? 'af_ZA' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'af' ? 'en_US' : 'af_ZA'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image.href} />
+    <meta name="twitter:image:alt" content={copy.meta.ogAlt} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={eliteUrl} as="font" type="font/woff2" crossorigin />
+    {preloadPoster && <link rel="preload" href="/media/trailer-poster.jpg" as="image" fetchpriority="high" />}
+    {page !== 'missing' && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#content">{copy.nav.skip}</a>
+    <div class="dust" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href={homePath} aria-label={copy.nav.homeLabel}>Moenie Kyk Nie</a>
+        <nav class="nav-links" aria-label={copy.a11y.mainNav}>
+          <a href={`${homePath}#story`}>{copy.nav.story}</a>
+          <a href={`${homePath}#gallery`}>{copy.nav.gallery}</a>
+          <a href={pressPath} aria-current={page === 'press' ? 'page' : undefined}>{copy.nav.press}</a>
+          <Wishlist label={copy.nav.wishlist} newTab={copy.a11y.newTab} variant="text-link" />
+        </nav>
+        <nav aria-label={copy.a11y.languageNav}>
+          <a class="lang-switch" href={otherHref} hreflang={otherLang} lang={otherLang}>{copy.nav.language}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wire" aria-hidden="true"></div>
+      <div class="wrap footer-inner">
+        <p class="brand footer-brand">Moenie Kyk Nie</p>
+        <p class="footer-credit">{copy.footer.credit}</p>
+        <ul class="footer-links">
+          <li>
+            <a href={steam.storeUrl} target="_blank" rel="noopener noreferrer">
+              {copy.footer.steam}<span class="vh"> ({copy.a11y.newTab})</span>
+            </a>
+          </li>
+          <li><a href={pressPath}>{copy.footer.press}</a></li>
+          {socials.map((item) => (
+            <li>
+              {item.href ? (
+                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                  {item.label}<span class="vh"> ({copy.a11y.newTab})</span>
+                </a>
+              ) : (
+                <span>{item.label} <span class="soon">({copy.footer.soon})</span></span>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p class="rights">{copy.footer.rights}</p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

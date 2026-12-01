@@ -1,0 +1,231 @@
+---
+import { flags, signupLive, steam, type Lang } from '../config';
+import { getCopy } from '../lib/content';
+import { eyesImage, shots, thumbHeight, thumbWidth } from '../data/media';
+import RuleText from './RuleText.astro';
+import Trailer from './Trailer.astro';
+import Wishlist from './Wishlist.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = getCopy(lang);
+const blades = Array.from({ length: 18 }, (_, index) => index * 20);
+const gallery = copy.gallery.shots.map((shot) => {
+  const file = shots.find((item) => item.id === shot.id);
+  if (!file) throw new Error(`Missing media for screenshot ${shot.id}`);
+  return { ...shot, ...file };
+});
+const signupNote = signupLive ? '' : flags.emailSignupEnabled ? copy.signup.misconfigured : copy.signup.closed;
+---
+
+<section class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="mesas" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice">
+      <path fill="#8D5A3A" d="M0 430 L140 430 L210 348 L360 348 L430 400 L560 372 L690 318 L860 318 L940 392 L1100 360 L1260 404 L1440 370 L1440 640 L0 640 Z"></path>
+      <path fill="#A86B42" d="M0 470 C200 448 380 500 620 468 C900 430 1120 492 1440 446 L1440 640 L0 640 Z"></path>
+      <path fill="#C4A36A" d="M0 530 C260 500 520 566 760 528 C1020 490 1240 548 1440 512 L1440 640 L0 640 Z"></path>
+      <path fill="#B08958" d="M0 582 C320 560 640 604 960 572 C1180 552 1320 584 1440 566 L1440 640 L0 640 Z"></path>
+      <g fill="#7C5A38" opacity="0.5">
+        <ellipse cx="90" cy="555" rx="26" ry="8"></ellipse>
+        <ellipse cx="210" cy="572" rx="18" ry="6"></ellipse>
+        <ellipse cx="340" cy="548" rx="30" ry="8"></ellipse>
+        <ellipse cx="520" cy="566" rx="16" ry="5"></ellipse>
+        <ellipse cx="1260" cy="558" rx="34" ry="9"></ellipse>
+      </g>
+      <g stroke="#2A1A12" stroke-width="3" fill="none" opacity="0.75">
+        <path d="M30 600 L460 552"></path>
+        <path d="M48 608 L48 578 M110 598 L110 566 M172 588 L172 554 M234 578 L234 544 M296 568 L296 534 M358 558 L358 524 M420 548 L420 516"></path>
+      </g>
+    </svg>
+    <svg class="windmill" viewBox="0 0 200 420">
+      <path fill="#2A1A12" d="M70 148 L46 404 H62 L86 156 Z"></path>
+      <path fill="#2A1A12" d="M130 148 L154 404 H138 L114 156 Z"></path>
+      <path stroke="#E8DCC4" stroke-width="2" opacity="0.35" d="M64 200 H136 M70 260 H130 M76 320 H124"></path>
+      <g transform="translate(100 112)">
+        <path fill="#2A1A12" d="M-6 4 H-78 L-64 22 H-6 Z"></path>
+        <g class="rotor">
+          <circle r="54" fill="none" stroke="#2A1A12" stroke-width="4"></circle>
+          <g stroke="#2A1A12" stroke-width="3" stroke-linecap="round">
+            {blades.map((angle) => <path d="M0 12 V50" transform={`rotate(${angle})`} />)}
+          </g>
+          <circle r="7" fill="#2A1A12"></circle>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap hero-copy">
+    <p class="eyebrow">{copy.hero.eyebrow}</p>
+    <h1>{copy.hero.title}</h1>
+    <p class="tagline">
+      <span class="blood" lang="af">{copy.hero.taglineLead}</span>
+      <span lang="en">{copy.hero.taglineRest}</span>
+    </p>
+    <p class="hero-cta">
+      <Wishlist label={copy.hero.wishlist} newTab={copy.a11y.newTab} variant="btn-large" />
+    </p>
+    <p class="note">{copy.hero.note}</p>
+    <Trailer
+      play={copy.hero.play}
+      label={copy.hero.trailerLabel}
+      posterAlt={copy.hero.posterAlt}
+      watchOnSteam={copy.hero.watchOnSteam}
+      newTab={copy.a11y.newTab}
+    />
+  </div>
+</section>
+
+<section class="hook band" id="story">
+  <div class="wire" aria-hidden="true"></div>
+  <div class="wrap hook-grid">
+    <div class="prose">
+      <h2><RuleText text={copy.hook.heading} /></h2>
+      <p><RuleText text={copy.hook.lead} /></p>
+      <p><RuleText text={copy.hook.rule} /></p>
+      <p class="shift" data-shift>
+        <span class="shift-before">{copy.hook.quiet}</span>
+        <span class="shift-after" hidden>{copy.hook.listening}</span>
+      </p>
+      <p><RuleText text={copy.hook.close} /></p>
+    </div>
+    <p class="note">{copy.hook.note}</p>
+  </div>
+</section>
+
+<div class="fall fall-dusk" aria-hidden="true"></div>
+
+<section class="steam band band-dark">
+  <div class="wire" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>{copy.steam.heading}</h2>
+    <p class="note steam-note">{copy.steam.note}</p>
+    <div class="steam-frame">
+      <iframe
+        src={steam.widgetUrl}
+        title={copy.steam.iframeTitle}
+        loading="lazy"
+        width="646"
+        height="190"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="fall fall-clay" aria-hidden="true"></div>
+
+<section class="gallery band band-dark" id="gallery">
+  <div class="wire" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>{copy.gallery.heading}</h2>
+        <p>{copy.gallery.intro}</p>
+        <p class="from-steam">{copy.gallery.fromSteam}</p>
+      </div>
+      <p class="note">{copy.gallery.note}</p>
+    </div>
+    <div class="shots">
+      {gallery.map((shot, index) => (
+        <figure>
+          <button
+            class="shot"
+            type="button"
+            data-full={shot.full}
+            data-caption={shot.caption}
+          >
+            <img
+              src={shot.thumb}
+              alt={shot.caption}
+              width={thumbWidth}
+              height={thumbHeight}
+              loading={index < 2 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </button>
+          <figcaption aria-hidden="true">{shot.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+  <dialog id="lightbox">
+    <div class="lightbox-bar">
+      <button type="button" data-prev>{copy.gallery.prev}</button>
+      <button type="button" data-close>{copy.gallery.close}</button>
+      <button type="button" data-next>{copy.gallery.next}</button>
+    </div>
+    <div class="lightbox-frame">
+      <img alt="" width="1600" height="900" />
+    </div>
+    <p class="lightbox-caption"></p>
+  </dialog>
+</section>
+
+{flags.showNextFestBanner && (
+  <aside class="fest">
+    <div class="wrap fest-inner">
+      <p>{copy.demo.text}</p>
+      <Wishlist label={copy.hero.wishlist} newTab={copy.a11y.newTab} variant="btn-paper" />
+    </div>
+  </aside>
+)}
+
+<section class="signup band night" id="signup">
+  <div class="wire" aria-hidden="true"></div>
+  <div class="wrap signup-grid">
+    <!-- TODO: Cloudflare D1 + Resend. The form does not send anywhere yet. See src/config.ts. -->
+    <div class="notebook">
+      <h2>{copy.signup.heading}</h2>
+      <p>{copy.signup.body}</p>
+      {signupNote && (
+        signupNote.startsWith('TODO') ? (
+          <p class="closed-note"><strong class="todo-mark">TODO</strong> {signupNote.replace(/^TODO:?\s*/, '')}</p>
+        ) : (
+          <p class="closed-note">{signupNote}</p>
+        )
+      )}
+      <form
+        method="post"
+        action={signupLive ? flags.signupEndpoint : undefined}
+        data-signup-disabled={signupLive ? undefined : 'true'}
+      >
+        <fieldset disabled={!signupLive}>
+          <label>
+            <span>{copy.signup.emailLabel}</span>
+            <input
+              type="email"
+              name="email"
+              inputmode="email"
+              autocomplete="email"
+              placeholder={copy.signup.placeholder}
+              required={signupLive}
+            />
+          </label>
+          <button class="btn" type="submit">{copy.signup.button}</button>
+        </fieldset>
+      </form>
+      <p class="note">{copy.signup.note}</p>
+    </div>
+  </div>
+</section>
+
+<section class="eyes-band night" aria-labelledby="eyes-caption">
+  <div class="wrap">
+    <figure class="eyes" data-eyes>
+      <div class="eyes-frame">
+        <img
+          src={eyesImage.src}
+          alt={copy.eyes.alt}
+          width={eyesImage.width}
+          height={eyesImage.height}
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="gaze" aria-hidden="true"><i></i><i></i></span>
+      </div>
+      <figcaption class="note" id="eyes-caption">{copy.eyes.caption}</figcaption>
+    </figure>
+  </div>
+</section>

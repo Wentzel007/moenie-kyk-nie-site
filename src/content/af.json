@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "title": "Moenie Kyk Nie — ’n Karoo-gruwelspeletjie",
+    "description": "Jy erf jou oorlede oupa se plaas in die Suid-Afrikaanse Karoo en ruim dit op om te verkoop. Herbou die kinderherinneringe wat jy verloor het, deur ou portrette, Afrikaanse bande en terugflitse wat die huis weer nuut maak. Volg sy handgeskrewe reëls. Bowenal: moenie kyk nie. Don't look.",
+    "ogAlt": "Die Karoo-plaashuis en windpomp teen sononder, uit Moenie Kyk Nie"
+  },
+  "a11y": {
+    "newTab": "maak in ’n nuwe oortjie oop",
+    "mainNav": "Bladsye",
+    "languageNav": "Taal"
+  },
+  "nav": {
+    "homeLabel": "Moenie Kyk Nie, tuis",
+    "story": "Die storie",
+    "gallery": "Galery",
+    "press": "Pers",
+    "wishlist": "Wenslys",
+    "language": "English",
+    "skip": "Spring na die inhoud"
+  },
+  "hero": {
+    "eyebrow": "Binnekort in 2027 · Rekenaar op Steam",
+    "title": "Moenie Kyk Nie",
+    "taglineLead": "Moenie kyk nie.",
+    "taglineRest": "Don't look.",
+    "wishlist": "Sit dit op jou Steam-wenslys",
+    "play": "Speel die lokprent",
+    "trailerLabel": "Lokprent van Moenie Kyk Nie",
+    "posterAlt": "Lokprent-beeld: die Karoo teen sononder, ’n windpomp en die plaashuis. Die titelkaart lees Die Karoo.",
+    "watchOnSteam": "Kyk die lokprent op Steam",
+    "note": "Reël een is teen die yskas."
+  },
+  "hook": {
+    "heading": "Jy was nie weer hier vandat jy ’n kind was nie.",
+    "lead": "Oupa is weg, en sy plaas in die Groot Karoo is nou joune. ’n Witgekalkte huis aan die einde van ’n grondpad. ’n Stukkende windpomp. ’n Klein kerkie ver op die horison. Jy het gekom om sy lewe in te pak, die huis skoon te vee, en dit te verkoop.",
+    "rule": "Jy onthou minder as wat jy behoort. Die gesigte in die portrette lyk eers bekend, en dan glad nie. Daar is bande met Oupa se stem, en op party van hulle is jou stem ook, uit gesprekke wat jy nie kan onthou nie. Teen die yskas plak ’n lys reëls in sy handskrif. Die eerste een sê: moenie kyk nie.",
+    "quiet": "Die huis is stil.",
+    "listening": "Die huis het geluister.",
+    "close": "Hoe meer jy die huis regpak, hoe meer verander dit wanneer jy nie kyk nie.",
+    "note": "Hy het dit twee keer geskryf."
+  },
+  "steam": {
+    "heading": "Op Steam",
+    "iframeTitle": "Moenie Kyk Nie op Steam",
+    "note": "Binnekort. 2027."
+  },
+  "gallery": {
+    "heading": "Die plaas",
+    "intro": "Die huis, die veld, en die dinge wat nie bly waar jy hulle los nie.",
+    "fromSteam": "Skermkiekies van die Steam-blad.",
+    "open": "Maak die skermkiekie groter",
+    "close": "Maak toe",
+    "prev": "Vorige",
+    "next": "Volgende",
+    "note": "Hulle skuif as jy omdraai.",
+    "shots": [
+      {
+        "id": "01",
+        "alt": "’n Dowwe sitkamer met ’n familieportret bo die kaggel en ’n gramofoon in die hoek.",
+        "caption": "Die sitkamer. Die portret hang bo die vuur, en die gramofoon wag in die hoek."
+      },
+      {
+        "id": "02",
+        "alt": "Houtstoele in rye in ’n donker vertrek van die plaashuis.",
+        "caption": "Stoele in rye uitgesit, asof iemand verwag word."
+      },
+      {
+        "id": "03",
+        "alt": "’n Brandende kaggel onder ’n portret van ’n ouer egpaar en ’n kind. Die vertrek lyk nuut opgepas.",
+        "caption": "Die vuur brand. Die huis lyk weer nuut. ’n Herinnering, of iets wat een dra."
+      },
+      {
+        "id": "04",
+        "alt": "’n Klipplaashuis, ’n windpomp en platkop-berge onder ’n geel Karoo-sonsondergang.",
+        "caption": "Die plaashuis, die windpomp en die eskarp teen sononder."
+      },
+      {
+        "id": "05",
+        "alt": "Binne-in ’n klipkerk, ’n boek wat oop op ’n houtlessenaar lê.",
+        "caption": "Binne-in die klipkerk, ’n boek op die lessenaar."
+      },
+      {
+        "id": "06",
+        "alt": "Die familieportret wat onderstebo bo ’n helder kaggel hang.",
+        "caption": "Die portret bly nie soos jy dit gelos het nie."
+      },
+      {
+        "id": "07",
+        "alt": "’n Roomkleurige radio met ’n hoed bo-op, ’n asbak wat rook en ’n stapel koerante.",
+        "caption": "Oupa se radio, sy hoed, en ’n sigaret wat nog brand."
+      },
+      {
+        "id": "08",
+        "alt": "’n Lugfoto van die plaashuis, windpomp en ’n rooi skuur in die rooi Karoo-veld.",
+        "caption": "Die huis, die windpomp en ’n rooi skuur in die veld."
+      },
+      {
+        "id": "09",
+        "alt": "’n Netjiese sitkamer met boekrakke, ’n groen bank en lamplig.",
+        "caption": "’n Vertrek wat weer reggemaak is. Boeke, ’n groen bank, lamplig. ’n Terugflits, of amper."
+      },
+      {
+        "id": "10",
+        "alt": "’n Windpomp teen ’n sterrehemel oor die Karoo.",
+        "caption": "’n Koue, sterrebesaaide nag oor die Karoo."
+      },
+      {
+        "id": "11",
+        "alt": "’n Oopspoel-bandmasjien op ’n tafeltjie in ’n donker vertrek.",
+        "caption": "Die bandmasjien. Op party bande is jou stem."
+      },
+      {
+        "id": "12",
+        "alt": "Grafstene deur ’n klipboog, met die Karoo agter hulle teen sononder.",
+        "caption": "Die kerkhof langs die kerkie waar jy gedoop is."
+      }
+    ]
+  },
+  "demo": {
+    "text": "Gratis demo in Steam Next Fest, Februarie"
+  },
+  "signup": {
+    "heading": "Kry Oupa se notaboek, agtergronde en die klankbaan gratis",
+    "body": "’n Kort brief van die plaas, ’n paar agtergronde, en die klankbaan. Los jou e-pos en dit word gestuur wanneer alles gereed is.",
+    "emailLabel": "E-pos",
+    "placeholder": "jy@voorbeeld.co.za",
+    "button": "Stuur dit wanneer dit gereed is",
+    "closed": "Inskrywings is nog nie oop nie.",
+    "misconfigured": "TODO: sit signupEndpoint in src/config.ts na ’n Cloudflare D1- en Resend-roete voordat jy e-posinskrywing aanskakel.",
+    "note": "Geen gemorspos nie. Net die notaboek, wanneer dit gereed is."
+  },
+  "eyes": {
+    "caption": "Moenie te lank kyk nie.",
+    "alt": "’n Verdonkerde foto van die sitkamer. Dit lyk leeg."
+  },
+  "footer": {
+    "credit": "’n Karoo-gruwelspeletjie deur Dr Jay Schoeman",
+    "steam": "Steam",
+    "press": "Perspakket",
+    "soon": "binnekort",
+    "rights": "© Wentzel Johannes Schoeman. Uitgegee deur LuminaryFS."
+  },
+  "notFound": {
+    "title": "Hierdie bladsy is nie op die plaas nie.",
+    "body": "Die pad stop hier.",
+    "home": "Terug huis toe",
+    "press": "Perspakket"
+  },
+  "press": {
+    "metaTitle": "Perspakket — Moenie Kyk Nie",
+    "metaDescription": "Feiteblad, skermkiekies, lokprent en kontak vir Moenie Kyk Nie, ’n Karoo-gruwelspeletjie wat in 2027 op Steam verskyn.",
+    "eyebrow": "Perspakket",
+    "title": "Moenie Kyk Nie",
+    "lede": "Kort feite, die amptelike beskrywing, die lokprent, en beelde wat jy kan aflaai. Die speletjie kom in 2027 op Steam.",
+    "factHeading": "Feiteblad",
+    "facts": [
+      { "label": "Ontwikkelaar", "value": "Wentzel Johannes Schoeman (Dr Jay Schoeman)" },
+      { "label": "Uitgewer", "value": "LuminaryFS" },
+      { "label": "Vrystelling", "value": "2027 (Binnekort)" },
+      { "label": "Platform", "value": "Rekenaar op Steam (Windows en macOS)" },
+      { "label": "Tale", "value": "Engels en Afrikaans, volle oudio" },
+      { "label": "Spelers", "value": "Een speler" },
+      { "label": "Genre", "value": "Psigologiese gruwel" }
+    ],
+    "shortHeading": "Kort beskrywing",
+    "short": "Jy erf jou oorlede oupa se plaas in die Suid-Afrikaanse Karoo en ruim dit op om te verkoop. Herbou die kinderherinneringe wat jy verloor het, deur ou portrette, Afrikaanse bande en terugflitse wat die huis weer nuut maak. Volg sy handgeskrewe reëls. Bowenal: moenie kyk nie. Don't look.",
+    "longHeading": "Lang beskrywing",
+    "long": [
+      "Jy was nie weer hier vandat jy ’n kind was nie.",
+      "Oupa is weg, en sy plaas in die Groot Karoo is nou joune: ’n witgekalkte huis aan die einde van ’n grondpad, ’n stukkende windpomp, en ’n klein kerkie ver op die horison. Jy het gekom om sy lewe in te pak, die huis skoon te vee en dit te verkoop.",
+      "Jy onthou minder as wat jy behoort. Die gesigte in die portrette lyk eers bekend, en dan glad nie. Daar is bande met Oupa se stem, en op party van hulle is jou stem ook, uit gesprekke wat jy nie kan onthou nie. Teen die yskas plak ’n lys reëls in sy handskrif. Die eerste een sê: moenie kyk nie.",
+      "Die huis luister. Hoe meer jy dit regpak, hoe meer verander dit wanneer jy nie kyk nie.",
+      "Moenie Kyk Nie is ’n kort, realistiese psigologiese gruwelspeletjie in die derde persoon, oor onthou, erfenis, en die dinge wat ons kies om nie te sien nie."
+    ],
+    "featuresHeading": "Kenmerke",
+    "features": [
+      {
+        "title": "Bou herinneringe weer op.",
+        "body": "Versamel familieportrette, speel Oupa se ou kassette, en stap in terugflitse in waar die vervalle huis weer warm en nuut word. Nes jy dit onthou — of soos jy dink jy dit onthou."
+      },
+      {
+        "title": "Moenie kyk nie.",
+        "body": "Meubels, portrette en voorwerpe skuif wanneer jy hulle nie sien nie. Elke keer as jy jou rug draai, kom die huis ’n bietjie nader. Oupa se reëls sê waar jy nie mag kyk nie. Of jy gehoorsaam, is jou keuse."
+      },
+      {
+        "title": "’n Regte Karooplaas.",
+        "body": "Verken die plaashuis, die dam, die veld, en die kerkie waar jy gedoop is, met die kerkhof langsaan. Weer en lig skuif oor jou verblyf, van goue uur tot ’n koue, sterrebesaaide nag."
+      },
+      {
+        "title": "Volledig tweetalig.",
+        "body": "Speel in Engels of Afrikaans. Baie van die bande is in Afrikaans opgeneem, met onderskrifte, soos hierdie familie regtig gepraat het."
+      },
+      {
+        "title": "Vier eindes.",
+        "body": "Wat jy hou, wat jy onthou, en watter reëls jy breek, bepaal hoe jou tyd op die plaas eindig."
+      },
+      {
+        "title": "Met die hand gemaak.",
+        "body": "Elke vertrek is met die hand gebou, en elke woord van die storie is deur ’n mens geskryf. Dit is stadige, stil psigologiese gruwel, met een enkele skrik wat jy verdien."
+      }
+    ],
+    "requirementsHeading": "Rekenaarvereistes",
+    "minimumLabel": "Minimum",
+    "recommendedLabel": "Aanbeveel",
+    "minimum": "Windows 10 64-bis of macOS 12. Intel Core i5-8400 / AMD Ryzen 5 2600, of Apple M1. 8 GB RAM. NVIDIA GeForce GTX 1050 Ti / AMD Radeon RX 560, of ’n Metal-grafiese kaart. DirectX 11. 8 GB stoorplek.",
+    "recommended": "Windows 10 of 11, of macOS 12 of nuwer. Intel Core i5-10400 / AMD Ryzen 5 3600, of Apple M1. 8 GB RAM. NVIDIA GeForce GTX 1650 / AMD Radeon RX 5500 XT. DirectX 11. 8 GB stoorplek.",
+    "trailerHeading": "Lokprent",
+    "downloadsHeading": "Aflaaie",
+    "downloadsNote": "Amptelike Steam-kop en skermkiekies. Gebruik hulle gerus as jy oor die speletjie skryf.",
+    "headerLabel": "Steam-kop / logo (JPG)",
+    "markLabel": "Windpomp-merk (SVG)",
+    "zipLabel": "Laai alle beelde af (.zip)",
+    "contactHeading": "Kontak",
+    "contact": "TODO: sit ’n pers-e-posadres hier voordat jy die pakket uitstuur. Daar word nog geen pos gestuur nie."
+  }
+}

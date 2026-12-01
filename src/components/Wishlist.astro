@@ -1,0 +1,15 @@
+---
+import { steam } from '../config';
+
+interface Props {
+  label: string;
+  newTab: string;
+  variant?: 'btn' | 'btn-large' | 'btn-paper' | 'text-link';
+}
+
+const { label, newTab, variant = 'btn' } = Astro.props;
+---
+
+<a class={variant} href={steam.storeUrl} target="_blank" rel="noopener noreferrer">
+  {label}<span class="vh"> ({newTab})</span>
+</a>
