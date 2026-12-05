@@ -43,10 +43,7 @@ Keep the same names on the left in both files. Change only the words on the righ
 
 The game title stays **Moenie Kyk Nie** in both languages. The rule in the story is the lowercase words `moenie kyk nie`. The site colours that exact phrase dried-blood red. Do not colour anything else red.
 
-On the press page, the contact line works like this:
-
-- While it starts with `TODO`, the page shows a TODO badge and does not pretend there is an email address.
-- When you replace the whole line with an email address, for example `press@soulnine.app`, the page turns it into a mail link.
+The support address is `supportEmail` in `src/config.ts`. It is a mail link in the footer on every page, and again under Contact on the press kit. Change that one line if the address moves. The words around it (“Support”, “Ondersteuning”, “Contact”, “Kontak”) are in the language files.
 
 ## The two switches
 

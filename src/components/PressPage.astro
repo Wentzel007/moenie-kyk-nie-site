@@ -1,5 +1,5 @@
 ---
-import { steam, type Lang } from '../config';
+import { steam, supportEmail, type Lang } from '../config';
 import { getCopy } from '../lib/content';
 import { headerImage, markSvg, pressZip, shots, thumbHeight, thumbWidth } from '../data/media';
 import RuleText from './RuleText.astro';
@@ -18,10 +18,6 @@ const gallery = copy.gallery.shots.map((shot) => {
   if (!file) throw new Error(`Missing media for screenshot ${shot.id}`);
   return { ...shot, ...file };
 });
-const contact = press.contact;
-const contactIsTodo = contact.startsWith('TODO');
-const contactBody = contact.replace(/^TODO:?\s*/, '');
-const contactIsEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
 ---
 
 <article class="press">
@@ -122,13 +118,8 @@ const contactIsEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
 
     <section class="sheet" id="contact">
       <h2>{press.contactHeading}</h2>
-      {contactIsTodo ? (
-        <p><strong class="todo-mark">TODO</strong> {contactBody}</p>
-      ) : contactIsEmail ? (
-        <p><a href={`mailto:${contact}`}>{contact}</a></p>
-      ) : (
-        <p>{contact}</p>
-      )}
+      <p>{press.contact}</p>
+      <p><a href={`mailto:${supportEmail}`}>{supportEmail}</a></p>
     </section>
   </div>
 </article>

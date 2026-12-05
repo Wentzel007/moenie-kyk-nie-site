@@ -34,6 +34,9 @@ export const flags = {
 export const signupLive =
   flags.emailSignupEnabled && flags.signupEndpoint.length > 0;
 
+/** Support and press mail. Cloudflare Email Routing. Change this one line if the address moves. */
+export const supportEmail = 'support-moeniekyknie@soulnine.app';
+
 export const socials: { label: string; href: string }[] = [
   { label: 'YouTube', href: '' },
   { label: 'X', href: '' },

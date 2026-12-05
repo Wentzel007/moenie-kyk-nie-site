@@ -3,7 +3,7 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import eliteUrl from '@fontsource/special-elite/files/special-elite-latin-400-normal.woff2';
 import { getCopy } from '../lib/content';
-import { routes, socials, steam, type Lang, type PageId } from '../config';
+import { routes, socials, steam, supportEmail, type Lang, type PageId } from '../config';
 import { ogImage, poster } from '../data/media';
 import { basePath } from '../lib/paths';
 import Wishlist from '../components/Wishlist.astro';
@@ -138,6 +138,7 @@ const jsonLd = {
             </a>
           </li>
           <li><a href={pressPath}>{copy.footer.press}</a></li>
+          <li><a href={`mailto:${supportEmail}`}>{copy.footer.support}</a></li>
           {socials.map((item) => (
             <li>
               {item.href ? (
