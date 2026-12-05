@@ -1,0 +1,3 @@
+# workers.dev has no other site at /. Send that bare address to the game.
+# soulnine.app/ never reaches this Worker (the route is only /moeniekyknie*), so this does not touch the existing site.
+/ /moeniekyknie/ 302

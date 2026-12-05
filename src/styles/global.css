@@ -234,7 +234,7 @@ h3.blood { font-style: normal; }
 
 .dust {
   z-index: 6;
-  background-image: url('/media/dust.webp');
+  background-image: var(--dust);
   background-size: 180px 180px;
   opacity: 0.35;
 }
@@ -425,8 +425,8 @@ h3.blood { font-style: normal; }
   margin: 0 0 1.4rem;
   color: #6b442e;
   background: currentColor;
-  -webkit-mask: url('/wire.svg') repeat-x center / 280px 16px;
-  mask: url('/wire.svg') repeat-x center / 280px 16px;
+  -webkit-mask: var(--wire) repeat-x center / 280px 16px;
+  mask: var(--wire) repeat-x center / 280px 16px;
 }
 
 .band-dark .wire,

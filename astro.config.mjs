@@ -2,7 +2,12 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://moeniekyknie.com',
+  // Official address. A dedicated domain later is this one line (and `base` below
+  // only if the game should move off /moeniekyknie).
+  site: 'https://soulnine.app',
+  // No trailing slash here. trailingSlash: 'always' adds it, so every page is
+  // /moeniekyknie/, /moeniekyknie/af/, /moeniekyknie/press/, /moeniekyknie/af/press/.
+  base: '/moeniekyknie',
   trailingSlash: 'always',
   build: {
     format: 'directory',

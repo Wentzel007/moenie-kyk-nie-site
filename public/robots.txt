@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://moeniekyknie.com/sitemap-index.xml
+Sitemap: https://soulnine.app/moeniekyknie/sitemap-index.xml

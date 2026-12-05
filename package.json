@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev --host",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/verify-dist.mjs",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/nest-base.mjs && node scripts/verify-dist.mjs",
     "preview": "astro preview --host",
     "check": "astro check",
     "media": "node scripts/fetch-steam-media.mjs"

@@ -1,8 +1,14 @@
 # Moenie Kyk Nie
 
-The public website for the game. It is a static site (plain files, no server yet). English is at `/`, Afrikaans is at `/af`, and the press kit is at `/press` and `/af/press`.
+The public website for the game. It is a static site (plain files, no server yet). It lives on the existing domain, under one path:
 
-The future address is [moeniekyknie.com](https://moeniekyknie.com). Until that domain is connected, Cloudflare gives you a free preview link that ends in `.workers.dev`.
+- English: [https://soulnine.app/moeniekyknie/](https://soulnine.app/moeniekyknie/)
+- Afrikaans: [https://soulnine.app/moeniekyknie/af/](https://soulnine.app/moeniekyknie/af/)
+- Press kit: [https://soulnine.app/moeniekyknie/press/](https://soulnine.app/moeniekyknie/press/) and [https://soulnine.app/moeniekyknie/af/press/](https://soulnine.app/moeniekyknie/af/press/)
+
+Every page address ends with a slash. The rest of [soulnine.app](https://soulnine.app/) is a different site and this project does not replace it.
+
+A domain of its own can wait. When you have one, change the `site` line in `astro.config.mjs`. That single line is the official address used for links and previews. Leave `base` as `/moeniekyknie` unless the new domain should show the game at its root instead of under `/moeniekyknie`.
 
 ## Look at the site on a computer
 
@@ -13,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Open the address it prints, usually http://localhost:4321
+Open the address it prints, then add `/moeniekyknie/`. Usually that is http://localhost:4321/moeniekyknie/
 
 To check the same files Cloudflare will publish:
 
@@ -22,7 +28,9 @@ npm run build
 npx wrangler dev
 ```
 
-Open the address Wrangler prints, usually http://localhost:8787. Unknown addresses should show the farm 404 page.
+Open http://localhost:8787/moeniekyknie/ . The bare address http://localhost:8787/ should jump there. A missing page under the game, such as http://localhost:8787/moeniekyknie/no-such-page , should show the farm 404 page.
+
+On your computer, Wrangler answers every path, because only this project is running. On the real domain, only addresses that start with `/moeniekyknie` reach this project. https://soulnine.app/ stays the other site.
 
 ## Change the words
 
@@ -38,7 +46,7 @@ The game title stays **Moenie Kyk Nie** in both languages. The rule in the story
 On the press page, the contact line works like this:
 
 - While it starts with `TODO`, the page shows a TODO badge and does not pretend there is an email address.
-- When you replace the whole line with an email address, for example `press@moeniekyknie.com`, the page turns it into a mail link.
+- When you replace the whole line with an email address, for example `press@soulnine.app`, the page turns it into a mail link.
 
 ## The two switches
 
@@ -46,7 +54,7 @@ Both live in `src/config.ts`. Change them, then rebuild.
 
 **`showNextFestBanner`** — default `false`.
 
-Set it to `true` to show the strip that says “Free demo in Steam Next Fest, February” on the English home page, and the Afrikaans line on `/af`. Set it back to `false` to hide the strip. Nothing else needs to change.
+Set it to `true` to show the strip that says “Free demo in Steam Next Fest, February” on the English home page, and the Afrikaans line on `/moeniekyknie/af/`. Set it back to `false` to hide the strip. Nothing else needs to change.
 
 **`emailSignupEnabled` and `signupEndpoint`** — both off.
 
@@ -76,60 +84,54 @@ That overwrites `public/media` and rebuilds `public/press/moenie-kyk-nie-images.
 
 ## Put the site on the internet (iPad)
 
-This uses Cloudflare Workers static assets. The free plan is enough. You do not type any API keys. The file `wrangler.jsonc` already tells Cloudflare to publish the `dist` folder.
+This uses Cloudflare Workers static assets. The free plan is enough. You do not type any API keys. The file `wrangler.jsonc` already tells Cloudflare to publish the `dist` folder, and to attach only the path `/moeniekyknie` on soulnine.app.
 
-The project name must be exactly `moenie-kyk-nie`. If the name in the dashboard does not match that, the build fails.
+The project name must be exactly `moenie-kyk-nie-site`, the same name as in `wrangler.jsonc`. If the name in the dashboard does not match that, the build fails.
 
-1. On the iPad, open Safari and go to [https://dash.cloudflare.com](https://dash.cloudflare.com).
-2. Sign in, or create a free account.
-3. Tap **Workers & Pages**. If you do not see it, tap the menu button (three lines) first. It is sometimes listed under **Compute**.
-4. Tap **Create**.
-5. Tap **GitHub**. The button may say **Import a repository** or **Connect to Git**.
-6. Sign in to GitHub if asked. When GitHub asks which repositories Cloudflare may see, choose **Only select repositories**, tick this repository, and approve.
-7. Tap this repository in the list.
-8. Fill in the boxes if they are empty. Use these values and nothing else:
+Use the same Cloudflare account that already has soulnine.app. Do not create a new site for the whole domain, and do not add a route of `soulnine.app/*`. That would replace the site that is already there.
+
+1. On the iPad, open Safari and go to [https://dash.cloudflare.com](https://dash.cloudflare.com). Sign in to the account that owns soulnine.app.
+2. Tap **Workers & Pages**. If you do not see it, tap the menu button (three lines) first. It is sometimes listed under **Compute**.
+3. If the Worker `moenie-kyk-nie-site` is not there yet, tap **Create**, then **GitHub** (it may say **Import a repository** or **Connect to Git**). Sign in to GitHub if asked. When GitHub asks which repositories Cloudflare may see, choose **Only select repositories**, tick this repository, and approve. Then tap this repository.
+4. Fill in the boxes if they are empty. Use these values and nothing else:
 
    | Box | What to type |
    | --- | --- |
-   | Project name | `moenie-kyk-nie` |
+   | Project name | `moenie-kyk-nie-site` |
    | Production branch | `main` |
    | Build command | `npm run build` |
    | Deploy command | `npx wrangler deploy` |
 
-9. If you see a Node.js version box, choose **22**. If you do not see one, leave it. The file `.node-version` in the repo already says 22.
-10. Do not add environment variables, a database, or an API token.
-11. Tap **Save and Deploy**.
-12. Wait for the log to finish. The first build can take a few minutes. A healthy log runs `npm run build`, then Wrangler uploads the files.
-13. Open the link that ends in `.workers.dev`. That is the free preview of the site. It looks like `https://moenie-kyk-nie.<your-name>.workers.dev`.
+5. If you see a Node.js version box, choose **22**. If you do not see one, leave it. The file `.node-version` in the repo already says 22.
+6. Do not add environment variables, a database, or an API token.
+7. Tap **Save and Deploy**.
+8. Wait for the log to finish. The first build can take a few minutes. A healthy log runs `npm run build`, then `npx wrangler deploy`, then uploads the files. Wrangler also adds the route `soulnine.app/moeniekyknie*` in the zone `soulnine.app`. That is the only path this project takes.
+9. Open the link that ends in `.workers.dev`, then add `/moeniekyknie/`. It looks like `https://moenie-kyk-nie-site.<your-name>.workers.dev/moeniekyknie/`. Opening the bare `.workers.dev` address (nothing after the slash) should send you to `/moeniekyknie/`.
 
-Pushing to `main` on GitHub publishes again. Other branches get a separate preview link under **Previews** on the Worker page.
+Pushing to `main` on GitHub publishes again. Other branches get a separate preview link under **Previews** on the Worker page. Preview links also use `/moeniekyknie/`.
 
-If the build says the Worker name does not match, the dashboard name is not `moenie-kyk-nie`. Rename it to that and deploy again.
+If the build says the Worker name does not match, the dashboard name is not `moenie-kyk-nie-site`. Rename the Worker to that, or change `name` in `wrangler.jsonc` to the dashboard name, and deploy again.
 
-### If your screen still says “Pages”
+### If the log says the route could not be added
 
-Some accounts still show the older Pages button instead of the Workers import above. Use this path. The site will work, and the link will end in `.pages.dev` instead of `.workers.dev`.
+The files can still be on the `.workers.dev` link. The game is not on soulnine.app until the route exists. Add it by hand:
 
-1. **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Choose this repository.
-3. Build command: `npm run build`
-4. Build output directory: `dist`
-5. Save and deploy.
+1. Open the Worker `moenie-kyk-nie-site`.
+2. Tap **Settings**, then **Domains & Routes**.
+3. Tap **Add**, then **Route** (not Custom domain).
+4. Route: `soulnine.app/moeniekyknie*`
+5. Zone: `soulnine.app`
+6. Save.
 
-`wrangler.jsonc` does not get in the way. Pages ignores it and serves the `dist` folder.
+Do not add `soulnine.app`, `soulnine.app/*`, or a custom domain for soulnine.app. Those would send the whole site to this project.
 
-## The address moeniekyknie.com later
+### Check that the old site is still there
 
-Do this only after the `.workers.dev` (or `.pages.dev`) link already works.
+1. Open a private tab and go to [https://soulnine.app/](https://soulnine.app/). It should look the same as it did before this project.
+2. Then open [https://soulnine.app/moeniekyknie/](https://soulnine.app/moeniekyknie/). You should see the game.
+3. Open [https://soulnine.app/moeniekyknie/af/](https://soulnine.app/moeniekyknie/af/) and [https://soulnine.app/moeniekyknie/press/](https://soulnine.app/moeniekyknie/press/) too.
 
-1. Open the Worker (or Pages project) in the Cloudflare dashboard.
-2. Go to **Settings**, then **Domains & Routes** (Pages calls this **Custom domains**).
-3. Tap **Add**, then **Custom domain**.
-4. Type `moeniekyknie.com`.
-5. If the domain is already on this Cloudflare account, Cloudflare fills in the DNS record for you. Tap **Add domain** / **Activate**.
-6. Wait until it says Active. Then open https://moeniekyknie.com.
-
-The site is already built with that address as its official link (page titles, the sitemap, and link previews). Link-preview images point at `moeniekyknie.com`, so they show up properly once the domain is connected.
+If step 1 changed, remove the route you just added. The route pattern must be `soulnine.app/moeniekyknie*` and nothing wider.
 
 ## What is in the project
 
@@ -141,7 +143,7 @@ The site is already built with that address as its official link (page titles, t
 | `public/media/` | Pictures used on the site |
 | `public/press/` | Windmill mark and the zip of press images |
 | `wrangler.jsonc` | Cloudflare publish settings |
-| `astro.config.mjs` | Sets the site address to https://moeniekyknie.com |
+| `astro.config.mjs` | Sets the address to https://soulnine.app and the path to `/moeniekyknie` |
 
 ## Fonts, pictures, and the player
 
