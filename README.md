@@ -86,18 +86,18 @@ That overwrites `public/media` and rebuilds `public/press/moenie-kyk-nie-images.
 
 This uses Cloudflare Workers static assets. The free plan is enough. You do not type any API keys. The file `wrangler.jsonc` already tells Cloudflare to publish the `dist` folder, and to attach only the path `/moeniekyknie` on soulnine.app.
 
-The project name must be exactly `moenie-kyk-nie`. If the name in the dashboard does not match that, the build fails.
+The project name must be exactly `moenie-kyk-nie-site`, the same name as in `wrangler.jsonc`. If the name in the dashboard does not match that, the build fails.
 
 Use the same Cloudflare account that already has soulnine.app. Do not create a new site for the whole domain, and do not add a route of `soulnine.app/*`. That would replace the site that is already there.
 
 1. On the iPad, open Safari and go to [https://dash.cloudflare.com](https://dash.cloudflare.com). Sign in to the account that owns soulnine.app.
 2. Tap **Workers & Pages**. If you do not see it, tap the menu button (three lines) first. It is sometimes listed under **Compute**.
-3. If the Worker `moenie-kyk-nie` is not there yet, tap **Create**, then **GitHub** (it may say **Import a repository** or **Connect to Git**). Sign in to GitHub if asked. When GitHub asks which repositories Cloudflare may see, choose **Only select repositories**, tick this repository, and approve. Then tap this repository.
+3. If the Worker `moenie-kyk-nie-site` is not there yet, tap **Create**, then **GitHub** (it may say **Import a repository** or **Connect to Git**). Sign in to GitHub if asked. When GitHub asks which repositories Cloudflare may see, choose **Only select repositories**, tick this repository, and approve. Then tap this repository.
 4. Fill in the boxes if they are empty. Use these values and nothing else:
 
    | Box | What to type |
    | --- | --- |
-   | Project name | `moenie-kyk-nie` |
+   | Project name | `moenie-kyk-nie-site` |
    | Production branch | `main` |
    | Build command | `npm run build` |
    | Deploy command | `npx wrangler deploy` |
@@ -106,17 +106,17 @@ Use the same Cloudflare account that already has soulnine.app. Do not create a n
 6. Do not add environment variables, a database, or an API token.
 7. Tap **Save and Deploy**.
 8. Wait for the log to finish. The first build can take a few minutes. A healthy log runs `npm run build`, then `npx wrangler deploy`, then uploads the files. Wrangler also adds the route `soulnine.app/moeniekyknie*` in the zone `soulnine.app`. That is the only path this project takes.
-9. Open the link that ends in `.workers.dev`, then add `/moeniekyknie/`. It looks like `https://moenie-kyk-nie.<your-name>.workers.dev/moeniekyknie/`. Opening the bare `.workers.dev` address (nothing after the slash) should send you to `/moeniekyknie/`.
+9. Open the link that ends in `.workers.dev`, then add `/moeniekyknie/`. It looks like `https://moenie-kyk-nie-site.<your-name>.workers.dev/moeniekyknie/`. Opening the bare `.workers.dev` address (nothing after the slash) should send you to `/moeniekyknie/`.
 
 Pushing to `main` on GitHub publishes again. Other branches get a separate preview link under **Previews** on the Worker page. Preview links also use `/moeniekyknie/`.
 
-If the build says the Worker name does not match, the dashboard name is not `moenie-kyk-nie`. Rename it to that and deploy again.
+If the build says the Worker name does not match, the dashboard name is not `moenie-kyk-nie-site`. Rename the Worker to that, or change `name` in `wrangler.jsonc` to the dashboard name, and deploy again.
 
 ### If the log says the route could not be added
 
 The files can still be on the `.workers.dev` link. The game is not on soulnine.app until the route exists. Add it by hand:
 
-1. Open the Worker `moenie-kyk-nie`.
+1. Open the Worker `moenie-kyk-nie-site`.
 2. Tap **Settings**, then **Domains & Routes**.
 3. Tap **Add**, then **Route** (not Custom domain).
 4. Route: `soulnine.app/moeniekyknie*`
