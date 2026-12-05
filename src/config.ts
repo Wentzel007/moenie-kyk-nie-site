@@ -1,3 +1,5 @@
+import { asset, basePath } from './lib/paths';
+
 /**
  * Switches and Steam facts. Change this file, then rebuild.
  *
@@ -54,6 +56,6 @@ export type Lang = 'en' | 'af';
 export type PageId = 'home' | 'press' | 'missing';
 
 export const routes: Record<'en' | 'af', { home: string; press: string }> = {
-  en: { home: '/', press: '/press/' },
-  af: { home: '/af/', press: '/af/press/' },
+  en: { home: basePath, press: asset('press/') },
+  af: { home: asset('af/'), press: asset('af/press/') },
 };

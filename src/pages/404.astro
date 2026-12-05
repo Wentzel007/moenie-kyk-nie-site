@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { routes } from '../config';
 import { getCopy } from '../lib/content';
 
 const en = getCopy('en');
@@ -11,10 +12,10 @@ const af = getCopy('af');
     <div class="wrap sheet">
       <h1>{en.notFound.title}</h1>
       <p>{en.notFound.body}</p>
-      <p><a href="/">{en.notFound.home}</a> · <a href="/press/">{en.notFound.press}</a></p>
+      <p><a href={routes.en.home}>{en.notFound.home}</a> · <a href={routes.en.press}>{en.notFound.press}</a></p>
       <h2 lang="af">{af.notFound.title}</h2>
       <p lang="af">{af.notFound.body}</p>
-      <p lang="af"><a href="/af/">{af.notFound.home}</a> · <a href="/af/press/">{af.notFound.press}</a></p>
+      <p lang="af"><a href={routes.af.home}>{af.notFound.home}</a> · <a href={routes.af.press}>{af.notFound.press}</a></p>
     </div>
   </article>
 </Base>

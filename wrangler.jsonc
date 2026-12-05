@@ -4,6 +4,12 @@
   "compatibility_date": "2026-11-30",
   "workers_dev": true,
   "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "soulnine.app/moeniekyknie*",
+      "zone_name": "soulnine.app"
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",

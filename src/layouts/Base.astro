@@ -4,7 +4,8 @@ import '../styles/global.css';
 import eliteUrl from '@fontsource/special-elite/files/special-elite-latin-400-normal.woff2';
 import { getCopy } from '../lib/content';
 import { routes, socials, steam, type Lang, type PageId } from '../config';
-import { ogImage } from '../data/media';
+import { ogImage, poster } from '../data/media';
+import { basePath } from '../lib/paths';
 import Wishlist from '../components/Wishlist.astro';
 
 interface Props {
@@ -58,7 +59,7 @@ const jsonLd = {
   trailer: {
     '@type': 'VideoObject',
     name: steam.trailerName,
-    thumbnailUrl: new URL('/media/trailer-poster.jpg', Astro.site).href,
+    thumbnailUrl: new URL(poster.src, Astro.site).href,
     contentUrl: steam.trailerHls,
     embedUrl: steam.storeUrl,
   },
@@ -66,7 +67,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} style={`--dust: url('${basePath}media/dust.webp'); --wire: url('${basePath}wire.svg')`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -98,10 +99,10 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image.href} />
     <meta name="twitter:image:alt" content={copy.meta.ogAlt} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={`${basePath}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${basePath}apple-touch-icon.png`} />
     <link rel="preload" href={eliteUrl} as="font" type="font/woff2" crossorigin />
-    {preloadPoster && <link rel="preload" href="/media/trailer-poster.jpg" as="image" fetchpriority="high" />}
+    {preloadPoster && <link rel="preload" href={poster.src} as="image" fetchpriority="high" />}
     {page !== 'missing' && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
