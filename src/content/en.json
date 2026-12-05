@@ -14,6 +14,7 @@
     "story": "Story",
     "gallery": "Gallery",
     "press": "Press",
+    "support": "Support",
     "wishlist": "Wishlist",
     "language": "Afrikaans",
     "skip": "Skip to content"
@@ -138,6 +139,7 @@
     "steam": "Steam",
     "press": "Press kit",
     "support": "Support",
+    "email": "Email",
     "soon": "soon",
     "rights": "© Wentzel Johannes Schoeman. Published by LuminaryFS."
   },

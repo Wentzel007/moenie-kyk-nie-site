@@ -11,6 +11,8 @@ const required = [
   `${root}/af/index.html`,
   `${root}/press/index.html`,
   `${root}/af/press/index.html`,
+  `${root}/support/index.html`,
+  `${root}/af/support/index.html`,
   `${root}/404.html`,
   'dist/404.html',
   `${root}/robots.txt`,
@@ -38,6 +40,8 @@ const home = readFileSync(`${root}/index.html`, 'utf8');
 const af = readFileSync(`${root}/af/index.html`, 'utf8');
 const press = readFileSync(`${root}/press/index.html`, 'utf8');
 const pressAf = readFileSync(`${root}/af/press/index.html`, 'utf8');
+const support = readFileSync(`${root}/support/index.html`, 'utf8');
+const supportAf = readFileSync(`${root}/af/support/index.html`, 'utf8');
 const missingPage = readFileSync(`${root}/404.html`, 'utf8');
 const robots = readFileSync(`${root}/robots.txt`, 'utf8');
 const sitemap = readFileSync(`${root}/sitemap-0.xml`, 'utf8');
@@ -75,12 +79,27 @@ need(af, 'Jy was nie weer hier vandat jy', 'Afrikaans home');
 need(af, 'https://soulnine.app/moeniekyknie/af/', 'Afrikaans home');
 need(af, '/moeniekyknie/af/press/', 'Afrikaans home');
 need(home, '/moeniekyknie/press/', 'English home');
+need(home, '/moeniekyknie/support/', 'English home');
+need(af, '/moeniekyknie/af/support/', 'Afrikaans home');
+need(support, 'mailto:support-moeniekyknie@soulnine.app', 'English support');
+need(support, 'No known issues right now.', 'English support');
+need(support, 'Where are the save files?', 'English support');
+need(support, 'February 2027', 'English support');
+need(support, 'https://soulnine.app/moeniekyknie/support/', 'English support');
+need(supportAf, 'Ondersteuning', 'Afrikaans support');
+need(supportAf, 'mailto:support-moeniekyknie@soulnine.app', 'Afrikaans support');
+need(supportAf, 'Daar is tans geen bekende probleme nie.', 'Afrikaans support');
+need(supportAf, 'Waar is die stoorlêers?', 'Afrikaans support');
+need(supportAf, 'Februarie 2027', 'Afrikaans support');
+forbid(support, 'noindex', 'English support');
+need(sitemap, 'https://soulnine.app/moeniekyknie/support/', 'sitemap');
+need(sitemap, 'https://soulnine.app/moeniekyknie/af/support/', 'sitemap');
 need(press, 'LuminaryFS', 'Press');
 need(press, 'Wentzel Johannes Schoeman', 'Press');
 need(press, 'mailto:support-moeniekyknie@soulnine.app', 'Press');
 need(home, 'mailto:support-moeniekyknie@soulnine.app', 'English home');
 need(af, 'mailto:support-moeniekyknie@soulnine.app', 'Afrikaans home');
-need(af, 'Ondersteuning', 'Afrikaans home');
+need(af, '>Hulp</a>', 'Afrikaans home');
 need(press, '/moeniekyknie/media/screenshots/01.jpg', 'Press');
 need(press, '/moeniekyknie/press/moenie-kyk-nie-images.zip', 'Press');
 need(pressAf, 'Feiteblad', 'Afrikaans press');

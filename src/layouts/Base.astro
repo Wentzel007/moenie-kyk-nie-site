@@ -4,6 +4,8 @@ import '../styles/global.css';
 import eliteUrl from '@fontsource/special-elite/files/special-elite-latin-400-normal.woff2';
 import { getCopy } from '../lib/content';
 import { routes, socials, steam, supportEmail, type Lang, type PageId } from '../config';
+import enSupport from '../data/support.en.json';
+import afSupport from '../data/support.af.json';
 import { ogImage, poster } from '../data/media';
 import { basePath } from '../lib/paths';
 import Wishlist from '../components/Wishlist.astro';
@@ -17,16 +19,29 @@ interface Props {
 const { lang, page, preloadPoster = false } = Astro.props;
 const copy = getCopy(lang);
 const otherLang: Lang = lang === 'en' ? 'af' : 'en';
-const pageKey = page === 'press' ? 'press' : 'home';
+const pageKey = page === 'press' || page === 'support' ? page : 'home';
 const canonical = new URL(routes[lang][pageKey], Astro.site);
 const enUrl = new URL(routes.en[pageKey], Astro.site);
 const afUrl = new URL(routes.af[pageKey], Astro.site);
+const supportCopy = lang === 'af' ? afSupport : enSupport;
 const title =
-  page === 'press' ? copy.press.metaTitle : page === 'missing' ? copy.notFound.title : copy.meta.title;
-const description = page === 'press' ? copy.press.metaDescription : copy.meta.description;
+  page === 'support'
+    ? supportCopy.metaTitle
+    : page === 'press'
+      ? copy.press.metaTitle
+      : page === 'missing'
+        ? copy.notFound.title
+        : copy.meta.title;
+const description =
+  page === 'support'
+    ? supportCopy.metaDescription
+    : page === 'press'
+      ? copy.press.metaDescription
+      : copy.meta.description;
 const image = new URL(ogImage, Astro.site);
 const homePath = routes[lang].home;
 const pressPath = routes[lang].press;
+const supportPath = routes[lang].support;
 const otherHref = routes[otherLang][pageKey];
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -116,6 +131,7 @@ const jsonLd = {
           <a href={`${homePath}#story`}>{copy.nav.story}</a>
           <a href={`${homePath}#gallery`}>{copy.nav.gallery}</a>
           <a href={pressPath} aria-current={page === 'press' ? 'page' : undefined}>{copy.nav.press}</a>
+          <a href={supportPath} aria-current={page === 'support' ? 'page' : undefined}>{copy.nav.support}</a>
           <Wishlist label={copy.nav.wishlist} newTab={copy.a11y.newTab} variant="text-link" />
         </nav>
         <nav aria-label={copy.a11y.languageNav}>
@@ -138,7 +154,8 @@ const jsonLd = {
             </a>
           </li>
           <li><a href={pressPath}>{copy.footer.press}</a></li>
-          <li><a href={`mailto:${supportEmail}`}>{copy.footer.support}</a></li>
+          <li><a href={supportPath}>{copy.nav.support}</a></li>
+          <li><a href={`mailto:${supportEmail}`}>{copy.footer.email}</a></li>
           {socials.map((item) => (
             <li>
               {item.href ? (

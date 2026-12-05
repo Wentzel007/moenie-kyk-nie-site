@@ -1,0 +1,90 @@
+---
+import { supportEmail, type Lang } from '../config';
+import enSupport from '../data/support.en.json';
+import afSupport from '../data/support.af.json';
+
+interface Props {
+  lang: Lang;
+}
+
+type KnownIssue = {
+  title: string;
+  status: string;
+  workaround?: string;
+  date?: string;
+};
+
+type SupportDoc = Omit<typeof enSupport, 'knownIssues'> & {
+  knownIssues: KnownIssue[];
+};
+
+const { lang } = Astro.props;
+const copy = (lang === 'af' ? afSupport : enSupport) as SupportDoc;
+const statusLabels: Record<string, string> = copy.statusLabels;
+
+function statusLabel(status: string): string {
+  return statusLabels[status] ?? status;
+}
+
+function linkParts(text: string): { text: string; href?: string }[] {
+  const parts: { text: string; href?: string }[] = [];
+  for (const part of text.split(/(https?:\/\/[^\s]+)/g)) {
+    if (!part) continue;
+    if (!part.startsWith('http')) {
+      parts.push({ text: part });
+      continue;
+    }
+    const href = part.replace(/[.,)]+$/, '');
+    parts.push({ text: href, href });
+    if (href.length < part.length) parts.push({ text: part.slice(href.length) });
+  }
+  return parts;
+}
+---
+
+<article class="press support-page">
+  <div class="wrap">
+    <h1>{copy.title}</h1>
+    <p class="lede">{copy.intro}</p>
+
+    <section class="sheet">
+      <h2>{copy.contactHeading}</h2>
+      <p><a href={`mailto:${supportEmail}`}>{supportEmail}</a></p>
+      <p>{copy.contactNote}</p>
+    </section>
+
+    <section class="sheet">
+      <h2>{copy.faqHeading}</h2>
+      {copy.faq.map((item) => (
+        <div class="faq-item">
+          <h3>{item.question}</h3>
+          <p>
+            {linkParts(item.answer).map((part) =>
+              part.href ? <a href={part.href}>{part.text}</a> : part.text,
+            )}
+          </p>
+        </div>
+      ))}
+    </section>
+
+    <section class="sheet">
+      <h2>{copy.issuesHeading}</h2>
+      {copy.knownIssues.length === 0 ? (
+        <p>{copy.emptyIssues}</p>
+      ) : (
+        <ul class="issue-list">
+          {copy.knownIssues.map((issue) => (
+            <li>
+              <h3>{issue.title}</h3>
+              <p class="issue-meta">
+                <span class="issue-status">{statusLabel(issue.status)}</span>
+                {issue.date ? <time datetime={issue.date}>{issue.date}</time> : null}
+              </p>
+              {issue.workaround ? <p>{issue.workaround}</p> : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </div>
+</article>

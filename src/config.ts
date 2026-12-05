@@ -56,9 +56,9 @@ export const steam = {
 } as const;
 
 export type Lang = 'en' | 'af';
-export type PageId = 'home' | 'press' | 'missing';
+export type PageId = 'home' | 'press' | 'support' | 'missing';
 
-export const routes: Record<'en' | 'af', { home: string; press: string }> = {
-  en: { home: basePath, press: asset('press/') },
-  af: { home: asset('af/'), press: asset('af/press/') },
+export const routes: Record<'en' | 'af', { home: string; press: string; support: string }> = {
+  en: { home: basePath, press: asset('press/'), support: asset('support/') },
+  af: { home: asset('af/'), press: asset('af/press/'), support: asset('af/support/') },
 };

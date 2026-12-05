@@ -1,0 +1,230 @@
+# Pages CMS (https://pagescms.org). Sign in with GitHub.
+# Player support is the form Jay edits. English and Afrikaans are separate
+# files so each language has its own questions and issue notes.
+# https://pagescms.org/docs/configuration/
+
+media:
+  input: public/media
+  output: /moeniekyknie/media
+
+content:
+  - name: support
+    label: Player support
+    type: group
+    items:
+      - name: support-en
+        label: English
+        type: file
+        path: src/data/support.en.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: Page heading
+            type: string
+            required: true
+          - name: metaTitle
+            label: Browser title
+            type: string
+            required: true
+            description: The title in the browser tab and in link previews.
+          - name: metaDescription
+            label: Description
+            type: text
+            required: true
+            description: The summary search engines and link previews use.
+          - name: intro
+            label: Intro
+            type: text
+            required: true
+          - name: contactHeading
+            label: Email heading
+            type: string
+            required: true
+          - name: contactNote
+            label: Note under the email
+            type: text
+            required: true
+          - name: faqHeading
+            label: FAQ heading
+            type: string
+            required: true
+          - name: issuesHeading
+            label: Known issues heading
+            type: string
+            required: true
+          - name: emptyIssues
+            label: Empty known-issues message
+            type: string
+            required: true
+            description: Shown only when Known issues has no items.
+          - name: statusLabels
+            label: Status labels
+            type: object
+            description: Words shown on the page for each status. The stored status values stay the same.
+            fields:
+              - name: investigating
+                label: Investigating
+                type: string
+                required: true
+              - name: fixed-next
+                label: Fixed in the next update
+                type: string
+                required: true
+              - name: workaround
+                label: Workaround
+                type: string
+                required: true
+          - name: faq
+            label: FAQ
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{question}"
+            fields:
+              - name: question
+                type: string
+                required: true
+              - name: answer
+                type: text
+                required: true
+                description: Plain text. A full https address becomes a link on the page.
+          - name: knownIssues
+            label: Known issues
+            type: object
+            description: Leave this empty to show the empty-list message.
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: status
+                label: Status
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: investigating, label: Investigating }
+                    - { value: fixed-next, label: Fixed in the next update }
+                    - { value: workaround, label: Workaround }
+              - name: workaround
+                label: Workaround
+                type: text
+                description: Optional. Leave blank if there is nothing the player can do yet.
+              - name: date
+                label: Date
+                type: date
+                description: Optional. When you noted it, for example 2027-02-01. Leave blank to hide the date.
+
+      - name: support-af
+        label: Afrikaans
+        type: file
+        path: src/data/support.af.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: Bladsyopskrif
+            type: string
+            required: true
+          - name: metaTitle
+            label: Blaaiertitel
+            type: string
+            required: true
+          - name: metaDescription
+            label: Beskrywing
+            type: text
+            required: true
+          - name: intro
+            label: Inleiding
+            type: text
+            required: true
+          - name: contactHeading
+            label: E-posopskrif
+            type: string
+            required: true
+          - name: contactNote
+            label: Nota onder die e-pos
+            type: text
+            required: true
+          - name: faqHeading
+            label: Vrae-opskrif
+            type: string
+            required: true
+          - name: issuesHeading
+            label: Bekende probleme-opskrif
+            type: string
+            required: true
+          - name: emptyIssues
+            label: Leë boodskap
+            type: string
+            required: true
+            description: Wys net wanneer Bekende probleme leeg is.
+          - name: statusLabels
+            label: Statuswoorde
+            type: object
+            fields:
+              - name: investigating
+                label: Ons kyk daarna
+                type: string
+                required: true
+              - name: fixed-next
+                label: Reg in die volgende opdatering
+                type: string
+                required: true
+              - name: workaround
+                label: Tydelike oplossing
+                type: string
+                required: true
+          - name: faq
+            label: Vrae
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{question}"
+            fields:
+              - name: question
+                label: Vraag
+                type: string
+                required: true
+              - name: answer
+                label: Antwoord
+                type: text
+                required: true
+          - name: knownIssues
+            label: Bekende probleme
+            type: object
+            description: Los dit leeg om die leë boodskap te wys.
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Titel
+                type: string
+                required: true
+              - name: status
+                label: Status
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: investigating, label: Ons kyk daarna }
+                    - { value: fixed-next, label: Reg in die volgende opdatering }
+                    - { value: workaround, label: Tydelike oplossing }
+              - name: workaround
+                label: Tydelike oplossing
+                type: text
+                description: Opsioneel. Los dit leeg as daar nog niks is wat die speler kan doen nie.
+              - name: date
+                label: Datum
+                type: date
+                description: Opsioneel. Byvoorbeeld 2027-02-01. Los dit leeg om die datum te versteek.
