@@ -1,0 +1,39 @@
+{
+  "metaTitle": "Ondersteuning — Moenie Kyk Nie",
+  "metaDescription": "Spelerhulp vir Moenie Kyk Nie op Steam. Kontak, rekenaarvereistes, die Next Fest-demo in Februarie 2027, tale, en hoe om ’n fout te rapporteer.",
+  "title": "Ondersteuning",
+  "intro": "Vrae, foute, en die praktiese dinge. Skryf vir ons, en sit genoeg by dat ons kan sien wat jy gesien het.",
+  "contactHeading": "E-pos",
+  "contactNote": "Hierdie adres word gelees. Vir ’n fout, gebruik die lys verder af sodat ons nie hoef te raai nie.",
+  "faqHeading": "Vrae",
+  "issuesHeading": "Bekende probleme",
+  "emptyIssues": "Daar is tans geen bekende probleme nie.",
+  "statusLabels": {
+    "investigating": "Ons kyk daarna",
+    "fixed-next": "Reg in die volgende opdatering",
+    "workaround": "Tydelike oplossing"
+  },
+  "faq": [
+    {
+      "question": "Wat is die rekenaarvereistes?",
+      "answer": "Windows 10 64-bis of macOS 12, 8 GB geheue, en omtrent 8 GB skyfspasie. ’n GeForce GTX 1050 Ti, ’n Radeon RX 560, of ’n Apple M1 sal dit laat loop. ’n GeForce GTX 1650 of ’n Radeon RX 5500 XT is gemakliker. Die volle lys is op die Steam-blad: https://store.steampowered.com/app/5581340/Moenie_Kyk_Nie/"
+    },
+    {
+      "question": "Is daar ’n demo?",
+      "answer": "’n Gratis demo word beplan vir Steam Next Fest in Februarie 2027. Tot dan, sit die speletjie op jou Steam-wenslys."
+    },
+    {
+      "question": "Watter tale is in die speletjie?",
+      "answer": "Engels en Afrikaans, met volle oudio in albei. Baie van die bande is in Afrikaans opgeneem, met onderskrifte."
+    },
+    {
+      "question": "Waar is die stoorlêers?",
+      "answer": "Die gids met die stoorlêers is nog nie hier nie. Vervang hierdie sin wanneer jy die pad ken."
+    },
+    {
+      "question": "Hoe rapporteer ek ’n fout?",
+      "answer": "Stuur ’n e-pos na die adres op hierdie bladsy. Sit by: jou bedryfstelsel (Windows of macOS, en die weergawe), jou rekenaar se spesifikasies (verwerker, grafiese kaart en geheue), die stappe wat die probleem veroorsaak, ’n skermkiekie, en jou Steam-log. In Steam, maak Hulp oop, dan Stelselinligting, en plak daardie teks in die e-pos."
+    }
+  ],
+  "knownIssues": []
+}

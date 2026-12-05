@@ -1,0 +1,39 @@
+{
+  "metaTitle": "Support — Moenie Kyk Nie",
+  "metaDescription": "Player support for Moenie Kyk Nie on Steam. Contact, system requirements, the February 2027 Next Fest demo, languages, and how to report a bug.",
+  "title": "Support",
+  "intro": "Questions, bugs, and the practical things. Write to us and include enough that we can see what you saw.",
+  "contactHeading": "Email",
+  "contactNote": "This address is read. For a bug, use the list further down so we are not guessing.",
+  "faqHeading": "FAQ",
+  "issuesHeading": "Known issues",
+  "emptyIssues": "No known issues right now.",
+  "statusLabels": {
+    "investigating": "Investigating",
+    "fixed-next": "Fixed in the next update",
+    "workaround": "Workaround"
+  },
+  "faq": [
+    {
+      "question": "What are the system requirements?",
+      "answer": "Windows 10 64-bit or macOS 12, 8 GB of memory, and about 8 GB of disk space. A GeForce GTX 1050 Ti, a Radeon RX 560, or an Apple M1 will run it. A GeForce GTX 1650 or a Radeon RX 5500 XT is more comfortable. The full list is on the Steam page: https://store.steampowered.com/app/5581340/Moenie_Kyk_Nie/"
+    },
+    {
+      "question": "Is there a demo?",
+      "answer": "A free demo is planned for Steam Next Fest in February 2027. Until then, add the game to your Steam wishlist."
+    },
+    {
+      "question": "Which languages does the game include?",
+      "answer": "English and Afrikaans, with full audio in both. Many of the tapes are recorded in Afrikaans, with subtitles."
+    },
+    {
+      "question": "Where are the save files?",
+      "answer": "The save-file folder is not published yet. Replace this sentence when you know the path."
+    },
+    {
+      "question": "How do I report a bug?",
+      "answer": "Email the address on this page. Include your operating system (Windows or macOS, and the version), your PC specs (processor, graphics card, and memory), the steps that cause the problem, a screenshot, and your Steam log. In Steam, open Help, then System Information, and paste that text into the email."
+    }
+  ],
+  "knownIssues": []
+}

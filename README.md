@@ -43,10 +43,9 @@ Keep the same names on the left in both files. Change only the words on the righ
 
 The game title stays **Moenie Kyk Nie** in both languages. The rule in the story is the lowercase words `moenie kyk nie`. The site colours that exact phrase dried-blood red. Do not colour anything else red.
 
-On the press page, the contact line works like this:
+The support address is `supportEmail` in `src/config.ts`. It is a mail link in the footer on every page, on the support page, and under Contact on the press kit. Change that one line if the address moves. The words around it are in the language files.
 
-- While it starts with `TODO`, the page shows a TODO badge and does not pretend there is an email address.
-- When you replace the whole line with an email address, for example `press@soulnine.app`, the page turns it into a mail link.
+The player support pages are [https://soulnine.app/moeniekyknie/support/](https://soulnine.app/moeniekyknie/support/) and [https://soulnine.app/moeniekyknie/af/support/](https://soulnine.app/moeniekyknie/af/support/). Steam can use the English address as the game’s support link. Questions, known issues, and the empty-list message are in `src/data/support.en.json` and `src/data/support.af.json`. In Pages CMS those two files are the **Player support** form (`.pages.yml`). The rest of the site copy stays in `src/content/en.json` and `src/content/af.json`, edited as files, so a form cannot drop a field by accident.
 
 ## The two switches
 

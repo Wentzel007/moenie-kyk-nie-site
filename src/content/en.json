@@ -14,6 +14,7 @@
     "story": "Story",
     "gallery": "Gallery",
     "press": "Press",
+    "support": "Support",
     "wishlist": "Wishlist",
     "language": "Afrikaans",
     "skip": "Skip to content"
@@ -137,6 +138,8 @@
     "credit": "A Karoo horror game by Dr Jay Schoeman",
     "steam": "Steam",
     "press": "Press kit",
+    "support": "Support",
+    "email": "Email",
     "soon": "soon",
     "rights": "© Wentzel Johannes Schoeman. Published by LuminaryFS."
   },
@@ -211,6 +214,6 @@
     "markLabel": "Windmill mark (SVG)",
     "zipLabel": "Download all images (.zip)",
     "contactHeading": "Contact",
-    "contact": "TODO: replace this with a press email before you send the kit out. Nothing sends mail yet."
+    "contact": "For press, support, and questions about the game."
   }
 }
